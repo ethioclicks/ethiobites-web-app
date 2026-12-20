@@ -21,6 +21,29 @@ export interface RestaurantDetail extends RestaurantListItem {
   street: string;
 }
 
+export interface FoodItem {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  tag: string;
+  ingredients: string;
+  isVegetarian: boolean;
+  servingSize: string;
+  foodAvailabilityStatus: string;
+  estimatedPrepTime: number;
+  allergens: string;
+  spicinessLevel: number;
+  imageUrls: string[];
+}
+
+export interface Menu {
+  id: number;
+  name: string;
+  description: string;
+  foodItems: FoodItem[];
+}
+
 export interface PaginatedResponse<T> {
   content: T[];
   totalElements: number;
@@ -82,5 +105,23 @@ export async function getRestaurantDetail(
   } catch (error) {
     console.error(`Failed to fetch restaurant details for ${restaurantPublicId}:`, error);
     throw new Error('Failed to fetch restaurant details. Please try again later.');
+  }
+}
+
+/**
+ * Fetch menus and food items for a restaurant by public ID
+ * @param restaurantPublicId - the public ID of the restaurant
+ */
+export async function getRestaurantMenus(
+  restaurantPublicId: string
+): Promise<Menu[]> {
+  try {
+    const response = await axios.get(
+      `${API_BASE_URL}/api/public/restaurants/${restaurantPublicId}/menus`
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Failed to fetch menus for restaurant ${restaurantPublicId}:`, error);
+    throw new Error('Failed to fetch restaurant menus. Please try again later.');
   }
 }
