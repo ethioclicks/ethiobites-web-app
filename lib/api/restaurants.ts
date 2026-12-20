@@ -10,6 +10,7 @@ export interface RestaurantListItem {
   email: string;
   phone: string;
   restaurantPublicId: string;
+  slug: string;
   website: string;
   logoUrl: string;
   bannerImageUrl: string;
@@ -91,37 +92,37 @@ export async function getRestaurants(
 }
 
 /**
- * Fetch restaurant details by public ID
- * @param restaurantPublicId - the public ID of the restaurant
+ * Fetch restaurant details by slug
+ * @param slug - the URL-friendly slug of the restaurant
  */
 export async function getRestaurantDetail(
-  restaurantPublicId: string
+  slug: string
 ): Promise<RestaurantDetail> {
   try {
     const response = await axios.get(
-      `${API_BASE_URL}/api/public/restaurants/${restaurantPublicId}`
+      `${API_BASE_URL}/api/public/restaurants/slug/${slug}`
     );
     return response.data;
   } catch (error) {
-    console.error(`Failed to fetch restaurant details for ${restaurantPublicId}:`, error);
+    console.error(`Failed to fetch restaurant details for ${slug}:`, error);
     throw new Error('Failed to fetch restaurant details. Please try again later.');
   }
 }
 
 /**
- * Fetch menus and food items for a restaurant by public ID
- * @param restaurantPublicId - the public ID of the restaurant
+ * Fetch menus and food items for a restaurant by slug
+ * @param slug - the URL-friendly slug of the restaurant
  */
 export async function getRestaurantMenus(
-  restaurantPublicId: string
+  slug: string
 ): Promise<Menu[]> {
   try {
     const response = await axios.get(
-      `${API_BASE_URL}/api/public/restaurants/${restaurantPublicId}/menus`
+      `${API_BASE_URL}/api/public/restaurants/slug/${slug}/menus`
     );
     return response.data;
   } catch (error) {
-    console.error(`Failed to fetch menus for restaurant ${restaurantPublicId}:`, error);
+    console.error(`Failed to fetch menus for restaurant ${slug}:`, error);
     throw new Error('Failed to fetch restaurant menus. Please try again later.');
   }
 }

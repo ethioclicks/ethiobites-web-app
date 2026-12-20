@@ -12,7 +12,7 @@ interface RestaurantCardProps {
 
 export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
   return (
-    <Link href={`/restaurants/${restaurant.restaurantPublicId}`}>
+    <Link href={`/restaurants/${restaurant.slug}`}>
       <Card 
         variant="elevated" 
         padding="none"

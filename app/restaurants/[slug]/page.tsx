@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 
 interface RestaurantDetailPageProps {
-  params: Promise<{ restaurantPublicId: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 // Generate metadata for the page
@@ -14,9 +14,8 @@ export async function generateMetadata(
   { params }: RestaurantDetailPageProps
 ): Promise<Metadata> {
   try {
-    const { restaurantPublicId } = await params;
-    const restaurant = await getRestaurantDetail(restaurantPublicId);
-
+    const { slug } = await params;
+    const restaurant = await getRestaurantDetail(slug);
     return {
       title: `${restaurant.name} | EthioBites`,
       description: restaurant.description || 'Discover this amazing restaurant on EthioBites',
@@ -47,7 +46,6 @@ export async function generateMetadata(
 export default async function RestaurantDetailPage({
   params,
 }: RestaurantDetailPageProps) {
-  const { restaurantPublicId } = await params;
-
-  return <RestaurantDetailView restaurantPublicId={restaurantPublicId} />;
+  const { slug } = await params;
+  return <RestaurantDetailView restaurantPublicId={slug} />;
 }
