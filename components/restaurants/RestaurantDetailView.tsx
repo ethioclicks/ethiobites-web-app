@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getRestaurantDetail, RestaurantDetail } from '@/lib/api/restaurants';
+import { getRestaurantDetail, RestaurantDetail, getRestaurantMenus, Menu } from '@/lib/api/restaurants';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
-import { AlertCircle, Loader2, ArrowLeft, MapPin, Phone, Mail, Globe, Calendar } from 'lucide-react';
+import { AlertCircle, Loader2, ArrowLeft, MapPin, Phone, Mail, Globe, Calendar, ChefHat } from 'lucide-react';
+import MenuSection from './MenuSection';
 
 interface RestaurantDetailViewProps {
   restaurantPublicId: string;
@@ -13,8 +14,11 @@ interface RestaurantDetailViewProps {
 
 export default function RestaurantDetailView({ restaurantPublicId }: RestaurantDetailViewProps) {
   const [restaurant, setRestaurant] = useState<RestaurantDetail | null>(null);
+  const [menus, setMenus] = useState<Menu[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [menusLoading, setMenusLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [menusError, setMenusError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchRestaurant = async () => {
@@ -32,6 +36,27 @@ export default function RestaurantDetailView({ restaurantPublicId }: RestaurantD
     };
 
     fetchRestaurant();
+  }, [restaurantPublicId]);
+
+  useEffect(() => {
+    const fetchMenus = async () => {
+      setMenusLoading(true);
+      setMenusError(null);
+      try {
+        const menusData = await getRestaurantMenus(restaurantPublicId);
+        setMenus(menusData);
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to load menus';
+        setMenusError(errorMessage);
+        console.error('Error fetching menus:', err);
+      } finally {
+        setMenusLoading(false);
+      }
+    };
+
+    if (restaurantPublicId) {
+      fetchMenus();
+    }
   }, [restaurantPublicId]);
 
   if (isLoading) {
@@ -263,6 +288,46 @@ export default function RestaurantDetailView({ restaurantPublicId }: RestaurantD
             >
               Visit Website
             </a>
+          )}
+        </div>
+
+        {/* Menus Section */}
+        <div className="mt-16 pt-12 border-t border-gray-200">
+          <div className="flex items-center gap-3 mb-8">
+            <ChefHat className="w-8 h-8 text-orange-600" />
+            <h2 className="text-3xl font-bold text-gray-900">Menu</h2>
+          </div>
+
+          {menusLoading && (
+            <div className="text-center py-12">
+              <Loader2 className="w-12 h-12 text-orange-600 animate-spin mx-auto mb-4" />
+              <p className="text-gray-600 text-lg">Loading menu items...</p>
+            </div>
+          )}
+
+          {menusError && (
+            <div className="p-6 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-4">
+              <AlertCircle className="text-amber-600 w-8 h-8 flex-shrink-0" />
+              <div>
+                <h3 className="text-lg font-semibold text-amber-900 mb-1">Menu Unavailable</h3>
+                <p className="text-amber-700">{menusError}</p>
+              </div>
+            </div>
+          )}
+
+          {!menusLoading && !menusError && menus.length === 0 && (
+            <div className="text-center py-12 bg-gray-50 rounded-lg border border-gray-200">
+              <ChefHat className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-600 text-lg">No menus available yet</p>
+            </div>
+          )}
+
+          {!menusLoading && !menusError && menus.length > 0 && (
+            <div className="space-y-8">
+              {menus.map((menu) => (
+                <MenuSection key={menu.id} menu={menu} />
+              ))}
+            </div>
           )}
         </div>
       </div>
