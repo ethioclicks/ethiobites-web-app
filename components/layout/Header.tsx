@@ -45,6 +45,12 @@ const Header: React.FC<HeaderProps> = ({ variant = 'default', showAuth = true })
             {!isAuthenticated && (
               <>
                 <Link 
+                  href="/restaurants" 
+                  className="text-text-secondary hover:text-primary-500 transition-colors"
+                >
+                  Restaurants
+                </Link>
+                <Link 
                   href="/about" 
                   className="text-text-secondary hover:text-primary-500 transition-colors"
                 >
@@ -154,6 +160,13 @@ const Header: React.FC<HeaderProps> = ({ variant = 'default', showAuth = true })
             <nav className="flex flex-col space-y-4">
               {!isAuthenticated && (
                 <>
+                  <Link 
+                    href="/restaurants"
+                    className="text-text-secondary hover:text-primary-500 transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Restaurants
+                  </Link>
                   <Link 
                     href="/about"
                     className="text-text-secondary hover:text-primary-500 transition-colors"
