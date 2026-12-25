@@ -75,7 +75,7 @@ export default function AdminRestaurantsPage() {
       setDeleting(restaurantId);
       const token = localStorage.getItem('token');
 
-      const response = await fetch(`/user/restaurants/${restaurantId}`, {
+      const response = await fetch(`/api/admin/restaurants/${restaurantId}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
