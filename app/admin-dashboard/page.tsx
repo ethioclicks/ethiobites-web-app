@@ -53,6 +53,22 @@ export default function AdminDashboard() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Link href="/admin/restaurants" className="h-full">
+              <Card className="p-6 h-full hover:shadow-md transition-shadow cursor-pointer">
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-text-primary">Manage Restaurants</h3>
+                    <p className="text-sm text-text-secondary">View & delete restaurants</p>
+                  </div>
+                </div>
+              </Card>
+            </Link>
+
             <Link href="/admin/subscription/features" className="h-full">
               <Card className="p-6 h-full hover:shadow-md transition-shadow cursor-pointer">
                 <div className="flex items-center space-x-4">
