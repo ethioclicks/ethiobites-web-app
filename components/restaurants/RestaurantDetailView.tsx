@@ -154,19 +154,24 @@ export default function RestaurantDetailView({ restaurantPublicId }: RestaurantD
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B1220]/80 via-[#0B1220]/40 to-[#0B1220]" />
 
-          {/* Brand bar */}
+          {/* Navigation bar */}
           <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 py-3">
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-orange-500 to-orange-600 text-xs font-bold text-white">
                 EB
               </span>
               <span className="text-sm font-bold uppercase tracking-wide text-white">
                 EthioBites
               </span>
-            </div>
-            <Link href="/restaurants" className="text-white/60 hover:text-white text-sm">
-              Back
             </Link>
+            <nav className="flex items-center gap-6">
+              <Link href="/restaurants" className="text-white/60 hover:text-white text-sm font-medium transition-colors">
+                Restaurants
+              </Link>
+              <Link href="/" className="text-white/60 hover:text-white text-sm font-medium transition-colors">
+                Home
+              </Link>
+            </nav>
           </div>
         </div>
 

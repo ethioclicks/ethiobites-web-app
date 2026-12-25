@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Header from '@/components/layout/Header';
 import RestaurantListView from '@/components/restaurants/RestaurantListView';
 
 export const metadata: Metadata = {
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function RestaurantsPage() {
-  return <RestaurantListView />;
+  return (
+    <>
+      <Header />
+      <RestaurantListView />
+    </>
+  );
 }
