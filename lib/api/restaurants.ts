@@ -16,6 +16,7 @@ export interface RestaurantListItem {
   bannerImageUrl: string;
   tag: string;
   registerDate: string;
+  foodCount: number;
 }
 
 export interface RestaurantDetail extends RestaurantListItem {
