@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const token = request.headers.get('Authorization')?.replace('Bearer ', '');
@@ -11,7 +11,13 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const restaurantId = params.id;
+    const { id } = await params;
+    
+    if (!id || id === 'undefined') {
+      return NextResponse.json({ error: 'Invalid restaurant ID' }, { status: 400 });
+    }
+
+    const restaurantId = id;
     const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.API_BASE_URL || 'http://localhost:8080';
     const url = `${backendUrl}/user/restaurants/${restaurantId}`;
 

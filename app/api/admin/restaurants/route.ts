@@ -8,8 +8,13 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    // Get pagination parameters from query
+    const { searchParams } = new URL(request.url);
+    const page = searchParams.get('page') || '0';
+    const size = searchParams.get('size') || '10';
+
     const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.API_BASE_URL || 'http://localhost:8080';
-    const url = `${backendUrl}/user/restaurants?page=0&size=1000&sort=id,desc`;
+    const url = `${backendUrl}/user/restaurants?page=${page}&size=${size}&sort=id,desc`;
 
     console.log('Fetching from backend:', url);
 
